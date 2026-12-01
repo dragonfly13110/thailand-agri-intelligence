@@ -183,7 +183,7 @@ def main(argv=None):
             output = write_coverage_view(args.snapshot, args.output)
         elif args.command == "discover":
             from .ingestion import discover_ckan_pages, save_snapshot
-            base = {"doae": "https://ckan.doae.go.th", "oae": "https://catalog.oae.go.th"}[args.source]
+            base = {"doae": "https://catalog.doae.go.th", "oae": "https://catalog.oae.go.th"}[args.source]
             envelope = discover_ckan_pages(base, page_size=args.limit, max_pages=args.max_pages, start=args.start)
             partition = f"catalog-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}-start{args.start}"
             output = save_snapshot(envelope, args.source, args.output, partition)

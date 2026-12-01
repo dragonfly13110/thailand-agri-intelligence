@@ -48,7 +48,7 @@ class IngestionTests(unittest.TestCase):
         raised.exception.close()
 
     def test_ckan_discovery_not_coverage(self):
-        result = discover_ckan("https://ckan.doae.go.th/", fetcher=lambda _: {"success": True, "result": {"results": []}})
+        result = discover_ckan("https://catalog.doae.go.th/", fetcher=lambda _: {"success": True, "result": {"results": []}})
         self.assertEqual(result["data_kind"], "metadata")
         self.assertIsNone(result["release_at"])
         with self.assertRaises(ValueError):
@@ -58,10 +58,10 @@ class IngestionTests(unittest.TestCase):
         def fetcher(url):
             offset = 2 if "start=2" in url else 0
             return {"success": True, "result": {"count": 3, "results": [{"id": str(i)} for i in range(offset, min(offset + 2, 3))]}}
-        complete = discover_ckan_pages("https://ckan.doae.go.th", page_size=2, max_pages=2, fetcher=fetcher, sleep=lambda _: None)
+        complete = discover_ckan_pages("https://catalog.doae.go.th", page_size=2, max_pages=2, fetcher=fetcher, sleep=lambda _: None)
         self.assertEqual(len(complete["payload"]["result"]["results"]), 3)
         self.assertTrue(complete["pagination"]["complete"])
-        bounded = discover_ckan_pages("https://ckan.doae.go.th", page_size=2, max_pages=1, fetcher=fetcher)
+        bounded = discover_ckan_pages("https://catalog.doae.go.th", page_size=2, max_pages=1, fetcher=fetcher)
         self.assertFalse(bounded["pagination"]["complete"])
         self.assertEqual(bounded["pagination"]["next_start"], 2)
 

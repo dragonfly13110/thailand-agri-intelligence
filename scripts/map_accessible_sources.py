@@ -23,7 +23,7 @@ from tadih.env import load_dotenv
 from tadih.ingestion import trusted_ssl_context
 
 OUT = ROOT / "data/local/access-map"
-CATALOGS = {"opend": "https://data.go.th", "doae": "https://ckan.doae.go.th",
+CATALOGS = {"opend": "https://data.go.th", "doae": "https://catalog.doae.go.th",
     "oae": "https://catalog.oae.go.th", "ldd": "https://lddcatalog.ldd.go.th",
     "dld": "https://dld.gdcatalog.go.th", "dof": "https://catalog.fisheries.go.th",
     "hii": "https://data.hii.or.th", "rid": "https://opendata.rid.go.th",
@@ -340,7 +340,7 @@ def survey_services():
     for suffix, base, header in (("gateway_anonymous", "https://opend.data.go.th/get-ckan", None),
                                 ("gateway_key", "https://opend.data.go.th/get-ckan", {"api-key": key} if key else None),
                                 ("public", "https://data.go.th/api/3/action", None),
-                                ("doae", "https://ckan.doae.go.th/api/3/action", None)):
+                                ("doae", "https://catalog.doae.go.th/api/3/action", None)):
         add("crop_master_" + suffix, base + "/datastore_search?" + urlencode({"resource_id": rid, "limit": 0}), header,
             system="opend" if suffix != "doae" else "doae", grain="crop_variety_code", time="master_version", requested_rows=0)
     gistda = OUT / "gistda-doc-discovery.json"

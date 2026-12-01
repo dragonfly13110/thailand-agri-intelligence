@@ -15,8 +15,8 @@
         "AG02"
       ],
       "priority": "P0",
-      "url": "https://ckan.doae.go.th",
-      "base_url": "https://ckan.doae.go.th",
+      "url": "https://catalog.doae.go.th",
+      "base_url": "https://catalog.doae.go.th",
       "type": "ckan",
       "status": "documented_not_runtime_verified",
       "geographic_scope": "Thailand",

@@ -130,7 +130,7 @@ if __name__ == '__main__':
     if args.refresh_catalog:
         from tadih.ingestion import discover_ckan_pages, save_snapshot
         # ponytail: bound discovery to 300 packages; increase only after reviewing catalog growth.
-        envelope = discover_ckan_pages('https://ckan.doae.go.th', page_size=100, max_pages=3)
+        envelope = discover_ckan_pages('https://catalog.doae.go.th', page_size=100, max_pages=3)
         partition = 'completion-catalog-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
         capture = save_snapshot(envelope, 'doae', ROOT / 'data/local/raw', partition)
         _json(ROOT / 'data/local/probes/doae-completion-catalog.json',

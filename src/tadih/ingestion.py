@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 
 
 CKAN_SOURCES = {
-    "https://ckan.doae.go.th": "doae",
+    "https://catalog.doae.go.th": "doae",
     "https://catalog.oae.go.th": "oae",
 }
 # Verified Thailand agricultural sample points (tested against DDPM province boundaries).

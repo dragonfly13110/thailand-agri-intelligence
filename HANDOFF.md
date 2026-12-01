@@ -1,3 +1,9 @@
+## แก้ปลายทางบัญชีข้อมูล DOAE สำหรับงาน Probe Thai catalogs วันที่ 1 ธ.ค. 2569
+
+- งาน GitHub Actions `Probe Thai catalogs` (run `46412616760`) ล้มเหลวที่ขั้น `tadih discover --source doae` เพราะกรมส่งเสริมการเกษตรเลิกใช้โดเมน `ckan.doae.go.th` (DNS ตอบ NXDOMAIN) และย้ายระบบ CKAN ไปที่ `https://catalog.doae.go.th` (ตรวจปลายทางจริงพบ 34 ชุดข้อมูล)
+- เปลี่ยน URL ของบัญชีข้อมูล DOAE เป็น `https://catalog.doae.go.th` ใน `src/tadih/ingestion.py`, `src/tadih/cli.py`, `config/sources.json`, `scripts/audit_doae_acquisition.py`, `scripts/map_accessible_sources.py` และ `tests/test_ingestion.py` ส่วนไฟล์รายการทรัพยากรและตัวดึงไฟล์เดิม (`config/doae_p0_resources.json`, `config/doae_archive_resources.json`, `config/resource_licenses.json`, `config/web_catalog_review.json`, `src/tadih/doae.py`, `src/tadih/production.py`, `src/tadih/production_perennial.py`, `src/tadih/plan_dryplant.py`) คงลิงก์เดิมไว้เพื่อแยกเทียบ resource UUID ใหม่ก่อนดึงไฟล์
+- ทดสอบ `.venv\Scripts\python.exe -X utf8 -m unittest tests/test_ingestion.py tests/test_catalog.py tests/test_hub_catalog_sync.py tests/test_sync_hub_catalog_cli.py` ผ่าน 60/60 และลองรัน `.venv\Scripts\python.exe -X utf8 -m tadih discover --source doae --limit 100 --max-pages 2 --output %TEMP%\tadih-probe-check` สำเร็จ (`total_count: 34`, `complete: true`)
+
 ## คู่มือดึงข้อมูล Agri-Map และ SSMap วันที่ 24 พ.ย. 2569
 
 - รวมปลายทาง คำขอ และรายชื่อข้อมูลใน [คู่มือดึงข้อมูลแผนที่](docs/agrimap-ssmap-download-guide.md) ตัวอย่าง PowerShell ขอ GeoJSON และ PNG ขนาดเล็กผ่าน Agri-Map Executive และ GeoServer ของ SSMap ใช้บัญชีรายชั้นและนโยบายเผยแพร่ประกอบก่อนเชื่อมเว็บจริง
