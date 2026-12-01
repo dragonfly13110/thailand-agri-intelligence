@@ -29,6 +29,7 @@ from tadih.hub_catalog_sync import CatalogSyncError  # noqa: E402
 RUN_ID = "tmd_hpc_d02_2026102600"
 VALID_AT = "2026-10-27T00:00:00Z"
 OTHER_VALID_AT = "2026-10-28T00:00:00Z"
+TEST_NOW = datetime(2026, 10, 26, 12, 0, 0, tzinfo=timezone.utc)
 
 
 # --------------------------------------------------------------------------
@@ -498,12 +499,16 @@ class PublishTests(unittest.TestCase):
 
     def _publish(self, export_path, registry, fake):
         original = cli.connect_d1_client
+        original_prune = cli.prune_runs
         cli.connect_d1_client = lambda *a, **k: fake
+        cli.prune_runs = lambda client, **kw: original_prune(
+            client, **{**kw, "reference": kw.get("reference") or TEST_NOW})
         try:
             return run_cli(["publish", "--run-id", RUN_ID, "--export", str(export_path),
                             "--write", "--registry", str(registry)])
         finally:
             cli.connect_d1_client = original
+            cli.prune_runs = original_prune
 
     def test_publish_twice_is_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -572,12 +577,16 @@ class PublishRepairTests(unittest.TestCase):
 
     def _publish(self, export_path, registry, fake):
         original = cli.connect_d1_client
+        original_prune = cli.prune_runs
         cli.connect_d1_client = lambda *a, **k: fake
+        cli.prune_runs = lambda client, **kw: original_prune(
+            client, **{**kw, "reference": kw.get("reference") or TEST_NOW})
         try:
             return run_cli(["publish", "--run-id", RUN_ID, "--export", str(export_path),
                             "--write", "--registry", str(registry)])
         finally:
             cli.connect_d1_client = original
+            cli.prune_runs = original_prune
 
     @staticmethod
     def _approved_digest(export):
@@ -640,7 +649,7 @@ class PublishRepairTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
-            report = cli.publish_export(fake, export, registry_path=registry)
+            report = cli.publish_export(fake, export, registry_path=registry, reference=TEST_NOW)
 
         self.assertEqual(report["outcome"], "written")
         self.assertEqual(fake.runs[RUN_ID]["status"], "ready")
@@ -883,7 +892,7 @@ class LaneBContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             fake = FakeD1Client()
-            report = cli.publish_export(fake, export, registry_path=registry)
+            report = cli.publish_export(fake, export, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(report["outcome"], "written")
             self.assertEqual(len(fake.runs), 1)
             self.assertEqual(len(fake.snapshots), 2)
@@ -920,7 +929,7 @@ class LaneBContractTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
-            report = cli.publish_export(fake, export, registry_path=registry)
+            report = cli.publish_export(fake, export, registry_path=registry, reference=TEST_NOW)
 
         self.assertEqual(report["outcome"], "metadata_updated")
         self.assertEqual(report["payload_sha256"], approved_digest)
@@ -938,8 +947,8 @@ class LaneBContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             fake = FakeD1Client()
-            first = cli.publish_export(fake, export, registry_path=registry)
-            second = cli.publish_export(fake, export, registry_path=registry)
+            first = cli.publish_export(fake, export, registry_path=registry, reference=TEST_NOW)
+            second = cli.publish_export(fake, export, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(first["outcome"], "written")
             self.assertEqual(second["outcome"], "skipped_identical")
             self.assertEqual(len(fake.snapshots), 2)
@@ -981,7 +990,7 @@ class MigrationSqlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             adapter = _SqliteD1(self.connection)
-            report = cli.publish_export(adapter, payload, registry_path=registry)
+            report = cli.publish_export(adapter, payload, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(report["outcome"], "written")
             rows = self.connection.execute(
                 "SELECT run_id, status, payload_sha256 FROM nwp_runs").fetchall()
@@ -1003,8 +1012,8 @@ class MigrationSqlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             adapter = _SqliteD1(self.connection)
-            cli.publish_export(adapter, payload, registry_path=registry)
-            cli.publish_export(adapter, payload, registry_path=registry)
+            cli.publish_export(adapter, payload, registry_path=registry, reference=TEST_NOW)
+            cli.publish_export(adapter, payload, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(self.connection.execute(
                 "SELECT COUNT(*) FROM nwp_runs").fetchone()[0], 1)
             self.assertEqual(self.connection.execute(
@@ -1018,7 +1027,7 @@ class MigrationSqlTests(unittest.TestCase):
             registry = write_registry(Path(tmp))
             failing = _FailingSqliteD1(self.connection, "insert into nwp_province_values")
             with self.assertRaises(cli.NwpCliError) as ctx:
-                cli.publish_export(failing, payload, registry_path=registry)
+                cli.publish_export(failing, payload, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(ctx.exception.code, cli.NWP_WRITE_FAILED)
 
             self.assertEqual(self.connection.execute(
@@ -1030,7 +1039,7 @@ class MigrationSqlTests(unittest.TestCase):
                 "SELECT COUNT(*) FROM nwp_province_values").fetchone()[0], 0)
 
             adapter = _SqliteD1(self.connection)
-            report = cli.publish_export(adapter, payload, registry_path=registry)
+            report = cli.publish_export(adapter, payload, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(report["outcome"], "written")
             self.assertEqual(self.connection.execute(
                 "SELECT status FROM nwp_runs WHERE run_id = ?", (RUN_ID,)).fetchone()[0],
@@ -1040,7 +1049,7 @@ class MigrationSqlTests(unittest.TestCase):
             self.assertEqual(self.connection.execute(
                 "SELECT COUNT(*) FROM nwp_province_values").fetchone()[0], 2)
 
-            again = cli.publish_export(adapter, payload, registry_path=registry)
+            again = cli.publish_export(adapter, payload, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(again["outcome"], "skipped_identical")
             self.assertEqual(self.connection.execute(
                 "SELECT COUNT(*) FROM nwp_province_values").fetchone()[0], 2)
@@ -1062,14 +1071,14 @@ class MigrationSqlTests(unittest.TestCase):
                 def execute(self, sql, params=None):
                     if sql.strip().upper().startswith("INSERT INTO NWP_PROVINCE_VALUES") and not self.triggered:
                         self.triggered = True
-                        cli.publish_export(_SqliteD1(connection), new, registry_path=registry)
+                        cli.publish_export(_SqliteD1(connection), new, registry_path=registry, reference=TEST_NOW)
                     return super().execute(sql, params)
 
             with self.assertRaises(cli.NwpCliError):
-                cli.publish_export(Interleaved(connection), old, registry_path=registry)
+                cli.publish_export(Interleaved(connection), old, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(connection.execute("SELECT status FROM nwp_runs").fetchone()[0], "ready")
             self.assertEqual([r[0] for r in connection.execute("SELECT value FROM nwp_province_values")], [99.0, 99.0])
-            self.assertEqual(cli.publish_export(_SqliteD1(connection), new, registry_path=registry)["outcome"], "skipped_identical")
+            self.assertEqual(cli.publish_export(_SqliteD1(connection), new, registry_path=registry, reference=TEST_NOW)["outcome"], "skipped_identical")
 
     def test_revision_removes_obsolete_provinces_and_forecast_steps(self):
         old = cli.canonicalize_export(make_export(variables=("p24h", "t2m"), province_rows=2))
@@ -1077,21 +1086,21 @@ class MigrationSqlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             client = _SqliteD1(self.connection)
-            cli.publish_export(client, old, registry_path=registry)
-            cli.publish_export(client, new, registry_path=registry)
+            cli.publish_export(client, old, registry_path=registry, reference=TEST_NOW)
+            cli.publish_export(client, new, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(self.connection.execute("SELECT variable FROM nwp_snapshots").fetchall(), [("p24h",)])
             self.assertEqual(self.connection.execute("SELECT province_code FROM nwp_province_values").fetchall(), [("10",)])
-            self.assertEqual(cli.publish_export(client, new, registry_path=registry)["outcome"], "skipped_identical")
+            self.assertEqual(cli.publish_export(client, new, registry_path=registry, reference=TEST_NOW)["outcome"], "skipped_identical")
 
     def test_same_count_with_wrong_province_is_repaired(self):
         payload = cli.canonicalize_export(make_export())
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             client = _SqliteD1(self.connection)
-            cli.publish_export(client, payload, registry_path=registry)
+            cli.publish_export(client, payload, registry_path=registry, reference=TEST_NOW)
             self.connection.execute("UPDATE nwp_province_values SET province_code='12' WHERE province_code='10'")
             self.connection.commit()
-            self.assertEqual(cli.publish_export(client, payload, registry_path=registry)["outcome"], "written")
+            self.assertEqual(cli.publish_export(client, payload, registry_path=registry, reference=TEST_NOW)["outcome"], "written")
             self.assertEqual(self.connection.execute("SELECT province_code FROM nwp_province_values ORDER BY province_code").fetchall(), [("10",), ("11",)])
 
     def test_superseded_cleanup_does_not_delete_winners_province(self):
@@ -1103,7 +1112,7 @@ class MigrationSqlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             connection = self.connection
-            cli.publish_export(_SqliteD1(connection), initial, registry_path=registry)
+            cli.publish_export(_SqliteD1(connection), initial, registry_path=registry, reference=TEST_NOW)
 
             class InterleavedCleanup(_SqliteD1):
                 triggered = False
@@ -1111,11 +1120,11 @@ class MigrationSqlTests(unittest.TestCase):
                 def execute(self, sql, params=None):
                     if sql.strip().upper().startswith("DELETE FROM NWP_PROVINCE_VALUES") and not self.triggered:
                         self.triggered = True
-                        cli.publish_export(_SqliteD1(connection), newer, registry_path=registry)
+                        cli.publish_export(_SqliteD1(connection), newer, registry_path=registry, reference=TEST_NOW)
                     return super().execute(sql, params)
 
             with self.assertRaises(cli.NwpCliError):
-                cli.publish_export(InterleavedCleanup(connection), older, registry_path=registry)
+                cli.publish_export(InterleavedCleanup(connection), older, registry_path=registry, reference=TEST_NOW)
             self.assertEqual(connection.execute("SELECT status FROM nwp_runs").fetchone()[0], "ready")
             self.assertEqual(connection.execute("SELECT province_code,value FROM nwp_province_values ORDER BY province_code").fetchall(), [("10", 99.0), ("11", 99.0)])
 
@@ -1124,7 +1133,7 @@ class MigrationSqlTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             registry = write_registry(Path(tmp))
             adapter = _SqliteD1(self.connection)
-            cli.publish_export(adapter, payload, registry_path=registry)
+            cli.publish_export(adapter, payload, registry_path=registry, reference=TEST_NOW)
             self.connection.execute("DELETE FROM nwp_runs WHERE run_id = ?", (RUN_ID,))
             self.connection.commit()
             self.assertEqual(self.connection.execute(

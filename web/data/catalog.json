@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_at": "2026-10-26",
+  "reviewed_at": "2026-10-29",
   "review_scope": "project_authored_descriptions_only",
   "records": [
     {
@@ -9,13 +9,13 @@
       "title": "การผลิตพืชอายุสั้น",
       "description": "ข้อมูลรายเดือนตามต้นทาง ไม่ใช่ยอดผลผลิตทั้งปี ต้องตรวจพื้นที่ พืช พันธุ์ และรอบปลูกก่อนรวมยอด",
       "source_label": "กรมส่งเสริมการเกษตร",
-      "source_url": "https://ckan.doae.go.th",
+      "source_url": "https://catalog.doae.go.th",
       "category": "crops",
       "grain": "ปี × เดือน × ตำบล × พืช × พันธุ์ × รอบปลูก",
       "period": "ม.ค. 2566 – ก.พ. 2567",
       "unit": "ไร่, กก., กก./ไร่ และบาท/กก.",
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "farmgate-jasmine-rice",
@@ -29,7 +29,7 @@
       "period": "ม.ค. 2554 – ก.ย. 2569",
       "unit": "บาท/ตัน และค่าที่แปลงเป็นบาท/กก.",
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "administrative-codes",
@@ -85,7 +85,7 @@
       "period": null,
       "unit": null,
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "reservoir-situation",
@@ -113,7 +113,7 @@
       "period": "วันที่ภาพ 30 ก.ย. 2569",
       "unit": "ดัชนี, สัดส่วน และรหัสคุณภาพ",
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "rice-soil-suitability",
@@ -155,7 +155,7 @@
       "period": "ปีตามต้นทาง 2562–2568",
       "unit": "ล้านบาท",
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "perennial-production",
@@ -163,13 +163,13 @@
       "title": "การผลิตพืชอายุยาว",
       "description": "สถิติพืชอายุยาวระดับตำบล แยกปีข้อมูล พืช และตัวชี้วัดก่อนเชื่อมกับราคาหรือสภาพแวดล้อม",
       "source_label": "กรมส่งเสริมการเกษตร",
-      "source_url": "https://ckan.doae.go.th",
+      "source_url": "https://catalog.doae.go.th",
       "category": "crops",
       "grain": "ปี × ตำบล × พืช × พันธุ์",
       "period": "ปีข้อมูล 2566",
       "unit": "ไร่, กก. และบาท/กก.",
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "dry-season-plan",
@@ -177,7 +177,7 @@
       "title": "แผนเพาะปลูกพืชฤดูแล้ง",
       "description": "เป้าหมายเพาะปลูกเฉพาะพื้นที่ที่ต้นทางรายงาน ต้องตรงพื้นที่ พืช ฤดู และหน่วยจึงจะเทียบกับผลจริงได้",
       "source_label": "กรมส่งเสริมการเกษตร",
-      "source_url": "https://ckan.doae.go.th",
+      "source_url": "https://catalog.doae.go.th",
       "category": "crops",
       "grain": "รอบข้อมูล × ตำบล × พืช × พันธุ์ × เขตเพาะปลูก",
       "period": "ปีเพาะปลูก 2569",
@@ -191,13 +191,13 @@
       "title": "การผลิตพืชอายุสั้น ปี 2567",
       "description": "บัญชีข้อมูลภาวะการผลิตพืชปีถัดไป ต้องตรวจความต่างของ schema และรอบข้อมูลก่อนต่ออนุกรม",
       "source_label": "กรมส่งเสริมการเกษตร",
-      "source_url": "https://ckan.doae.go.th",
+      "source_url": "https://catalog.doae.go.th",
       "category": "crops",
       "grain": "ตำบล",
       "period": "ปีข้อมูล 2567",
       "unit": null,
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "perennial-production-2567",
@@ -205,13 +205,13 @@
       "title": "การผลิตพืชอายุยาว ปี 2567",
       "description": "บัญชีสถิติพืชอายุยาวอีกปีหนึ่ง ยังไม่ยืนยันว่าเปรียบเทียบทุกตัวชี้วัดข้ามปีได้ทันที",
       "source_label": "กรมส่งเสริมการเกษตร",
-      "source_url": "https://ckan.doae.go.th",
+      "source_url": "https://catalog.doae.go.th",
       "category": "crops",
       "grain": "ตำบล",
       "period": "ปีข้อมูล 2567",
       "unit": null,
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "reported-disaster-impact",
@@ -219,13 +219,13 @@
       "title": "ผลกระทบภัยธรรมชาติต่อการเกษตร",
       "description": "สถิติครัวเรือนและพื้นที่ที่รายงานว่าได้รับผลกระทบตามจังหวัด เป็นรายงานผลกระทบ ไม่ใช่พยากรณ์หรือทะเบียนสิทธิ์ช่วยเหลือ",
       "source_label": "กรมส่งเสริมการเกษตร",
-      "source_url": "https://ckan.doae.go.th",
+      "source_url": "https://catalog.doae.go.th",
       "category": "water",
       "grain": "จังหวัด",
       "period": null,
       "unit": null,
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     },
     {
       "id": "pgs-program-progress",
@@ -239,7 +239,7 @@
       "period": "ปีงบประมาณ 2566",
       "unit": "กลุ่ม ราย ไร่ และงบประมาณ (บาท) แยกตัวชี้วัด",
       "metadata_review": "project_authored_public",
-      "data_license_status": "pending"
+      "data_license_status": "approved_public"
     }
   ]
 }

@@ -1,3 +1,11 @@
+## แก้ชุดทดสอบ Validate and build วันที่ 1 ธ.ค. 2569
+
+- แก้ 3 สาเหตุที่ทำให้ `Validate and build` (run `46560615818`) ไม่ผ่าน:
+  1. อัปเดต `source_url` ของ DOAE 6 รายการใน `config/web_catalog_review.json` เป็น `https://catalog.doae.go.th` และสร้าง `web/data/catalog.json` กับ `web/data/manifest.json` ใหม่ด้วย `python -m tadih.web_catalog` (17 รายการ)
+  2. ปรับ `LocalMigrationSqlite` และ `test_write_keeps_status_and_bangkok_reporting_units_as_distinct_observations` ใน `tests/test_ingest_cpd_agricultural_coop_d1.py` ให้รองรับ migration `0007_observations_province_scope_idx.sql` โดยยังบังคับตรวจว่ามี `0001_`–`0006_` ครบ
+  3. ฉีดนาฬิกาอ้างอิง `TEST_NOW` (`2026-10-26T12:00:00Z`) เฉพาะใน `tests/test_sync_tmd_hpc_cli.py` โดยไม่แก้โค้ดใช้งานจริงใน `scripts/sync_tmd_hpc_nwp.py` เพื่อไม่ให้ตัวลบข้อมูลเก่าเกิน 7 วันลบข้อมูลทดสอบทิ้ง
+- ผลตรวจในเครื่อง: `.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests` ผ่าน 952 ข้อ (skipped=1) และ `cd web && npm run test` ผ่าน 456/456 ข้อ
+
 ## แก้ปลายทางบัญชีข้อมูล DOAE สำหรับงาน Probe Thai catalogs วันที่ 1 ธ.ค. 2569
 
 - งาน GitHub Actions `Probe Thai catalogs` (run `46412616760`) ล้มเหลวที่ขั้น `tadih discover --source doae` เพราะกรมส่งเสริมการเกษตรเลิกใช้โดเมน `ckan.doae.go.th` (DNS ตอบ NXDOMAIN) และย้ายระบบ CKAN ไปที่ `https://catalog.doae.go.th` (ตรวจปลายทางจริงพบ 34 ชุดข้อมูล)

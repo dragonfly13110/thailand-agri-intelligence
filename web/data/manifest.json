@@ -2,8 +2,8 @@
   "schema_version": 1,
   "file": "catalog.json",
   "record_count": 17,
-  "sha256": "0dbff1bbbd8fb1a1feca3ae001f612b73df0f44a2fef837c79adf41217b675cb",
-  "review_sha256": "6763e9b6fcc1c9aeb71b1ef2b94ab71ca2afc90ea79870ac41c6d2a179369fee",
-  "rights_sha256": "b48cdbfae6cbd659ec45bd59e69b36166a36736824e77accd54a83db0287455d",
+  "sha256": "ad7b467962b40ce6c16fb6cc6c6df4de9be85414eda79ce8b2bbbd194e866f9d",
+  "review_sha256": "d3191faf0df1ceae4f35b2a3c0d676d2ebf7aac599cc6d82aace0f4f417c9f5f",
+  "rights_sha256": "cd9f682a6df0435bcc8cf18905e8f195b0f647e2b4a423c4718289c3dc94ef86",
   "contains_observations": false
 }

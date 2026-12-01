@@ -101,7 +101,7 @@ def cpd_opener_for(content: bytes = CSV_BYTES, *, credit: str = "ศูนย์
 
 
 class LocalMigrationSqlite:
-    """Apply actual D1 migrations 0001–0006 to a disposable local SQLite DB."""
+    """Apply actual D1 migrations (0001–0006+) to a disposable local SQLite DB."""
 
     def __init__(self):
         self.db = sqlite3.connect(":memory:")
@@ -109,7 +109,8 @@ class LocalMigrationSqlite:
         self.db.execute("PRAGMA foreign_keys=ON")
         migrations = sorted((ROOT / "db/cloudflare").glob("000*.sql"))
         self.migration_names = [path.name for path in migrations]
-        if len(migrations) != 6:
+        required = tuple(f"{i:04d}_" for i in range(1, 7))
+        if not all(any(name.startswith(prefix) for name in self.migration_names) for prefix in required):
             raise AssertionError(f"expected migrations 0001–0006, found {self.migration_names}")
         for migration in migrations:
             self.db.executescript(migration.read_text(encoding="utf-8"))
@@ -223,6 +224,7 @@ class CpdCoopD1AdapterTests(unittest.TestCase):
             "0004_source_year_snapshot_revision.sql",
             "0005_source_year_writer_token.sql",
             "0006_source_year_token_snapshot.sql",
+            "0007_observations_province_scope_idx.sql",
         ])
         self.assertTrue(summary["written"])
         self.assertTrue(summary["published"]["active_run_switched"])

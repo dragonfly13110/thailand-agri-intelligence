@@ -1,3 +1,7 @@
+## แก้ชุดทดสอบ Validate and build วันที่ 1 ธ.ค. 2569
+
+- อัปเดต `source_url` ของ DOAE ใน `config/web_catalog_review.json` พร้อมสร้าง `web/data/catalog.json` กับ `web/data/manifest.json` ใหม่, ปรับ `tests/test_ingest_cpd_agricultural_coop_d1.py` ให้รองรับ migration `0007`, และฉีดเวลาทดสอบคงที่ใน `tests/test_sync_tmd_hpc_cli.py` ทดสอบ Python 952 ข้อ (skipped=1) และหน้าเว็บ 456/456 ผ่านครบ [รายละเอียด](../HANDOFF.md)
+
 ## แก้ปลายทางบัญชีข้อมูล DOAE สำหรับงาน Probe Thai catalogs วันที่ 1 ธ.ค. 2569
 
 - เปลี่ยนปลายทางบัญชีข้อมูล DOAE จาก `ckan.doae.go.th` (NXDOMAIN) เป็น `catalog.doae.go.th` ในตัวค้นหาบัญชีข้อมูล ทะเบียนแหล่งข้อมูล สคริปต์ช่วยตรวจ และชุดทดสอบที่เกี่ยวข้อง ทดสอบหน่วยย่อยผ่าน 60/60 และลองดึงบัญชีข้อมูลจริงได้ 34 ชุดข้อมูล ส่วนตัวดึงไฟล์เดิมยังใช้ลิงก์และรหัสชุดเดิมแยกตรวจสอบต่อ [รายละเอียด](../HANDOFF.md)
